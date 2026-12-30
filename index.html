@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WarungGuard — Studi Kasus Surabi Gen Z Mas R</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 24px; }
+    .container { max-width: 920px; margin: 0 auto; background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    header { border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 24px; }
+    h1 { color: #0f172a; font-size: 1.9rem; }
+    .subtitle { color: #475569; margin-top: 6px; font-size: 1rem; }
+    .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 0.8rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-top: 10px; }
+    h2 { font-size: 1.25rem; color: #0f172a; margin: 24px 0 12px; border-left: 4px solid #2563eb; padding-left: 10px; }
+    p { margin-bottom: 12px; color: #334155; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; color: #0f172a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; text-align: center; background: #f8fafc; }
+    .card img { max-width: 100%; max-height: 280px; border-radius: 6px; object-fit: contain; }
+    .card p { font-size: 0.85rem; color: #475569; margin: 8px 0 0; }
+    .note { background: #fffbeb; border: 1px solid #fde68a; padding: 14px 16px; border-radius: 8px; margin-top: 20px; font-size: 0.92rem; color: #92400e; }
+    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.85rem; color: #64748b; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>WarungGuard</h1>
+      <p class="subtitle">Pengamanan Catatan Kasbon & Voucher UMKM <strong>Surabi Gen Z Mas R</strong> dengan AES-256-GCM, SHA-256, dan Steganografi LSB PNG</p>
+      <span class="badge">UAS Kriptografi • Muhamad Ricky Nugraha</span>
+    </header>
+
+    <h2>1. Latar Belakang & Metode</h2>
+    <p>Proyek ini mengamankan data transaksi/voucher sederhana pada UMKM <strong>Surabi Gen Z Mas R</strong> agar tidak mudah dibaca atau diubah pihak luar. Data teks dienkripsi menggunakan <strong>PBKDF2-SHA256</strong> dan <strong>AES-256-GCM</strong>, lalu disisipkan ke dalam citra logo PNG (<code>800×800</code>) menggunakan metode <strong>Least Significant Bit (LSB)</strong>.</p>
+
+    <h2>2. Hasil Pengujian Metrik</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Metrik</th>
+          <th>Nilai Terukur</th>
+          <th>Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>MSE</strong></td>
+          <td>0.000311</td>
+          <td>Perubahan piksel sangat kecil dan nyaris tidak terlihat.</td>
+        </tr>
+        <tr>
+          <td><strong>PSNR</strong></td>
+          <td>83.20 dB</td>
+          <td>Kualitas visual sangat baik (jauh di atas ambang &gt; 40 dB).</td>
+        </tr>
+        <tr>
+          <td><strong>Entropy Cover</strong></td>
+          <td>6.1871</td>
+          <td>Keacakan awal citra logo sebelum penyisipan.</td>
+        </tr>
+        <tr>
+          <td><strong>Entropy Stego</strong></td>
+          <td>6.1883</td>
+          <td>Perubahan distribusi statistik sangat minim (+0.0012).</td>
+        </tr>
+        <tr>
+          <td><strong>Avalanche Effect (sampel)</strong></td>
+          <td>30.38%</td>
+          <td>Menunjukkan perubahan signifikan saat kunci uji diubah.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Bukti Citra & Lokasi UMKM</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="assets/cover_warung.png" alt="Logo Cover Surabi Gen Z Mas R" />
+        <p><strong>Cover PNG (800×800)</strong><br />Logo Surabi Gen Z Mas R sebelum disisipi data.</p>
+      </div>
+      <div class="card">
+        <img src="output/stego_warung.png" alt="Citra Stego Surabi Gen Z Mas R" />
+        <p><strong>Stego PNG</strong><br />Hasil penyisipan AES-256-GCM + LSB (tampak identik).</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Catatan Eksekusi Aplikasi:</strong> Mesin enkripsi, dekripsi, dan evaluasi metrik dibangun dengan Python + Tkinter GUI (<code>app.py</code>, <code>crypto_steg.py</code>, <code>metrics.py</code>). Halaman web ini berfungsi sebagai portal dokumentasi dan bukti hasil pengujian. Untuk menjalankan aplikasi secara lokal: <code>python app.py</code> dan <code>python metrics.py</code>.
+    </div>
+
+    <footer>
+      Proyek UAS Kriptografi — Universitas Pelita Bangsa | 2026
+    </footer>
+  </div>
+</body>
+</html>
